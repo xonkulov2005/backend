@@ -1,30 +1,31 @@
 require("dotenv").config();
 const express = require("express");
-const cors    = require("cors");
-const helmet  = require("helmet");
+const cors = require("cors");
+const helmet = require("helmet");
 
 const app = express();
 
 // ─── Middleware ───────────────────────────────
 app.use(helmet());
-app.use(cors({
-  origin: ["http://localhost:5173", "http://localhost:3000"],
-  credentials: true,
-}));
+app.use(
+  cors({
+    origin: ["http://localhost:5173", "http://localhost:3000"],
+    credentials: true,
+  }),
+);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // ─── Routes ──────────────────────────────────
-app.use("/api/users/login",  require("./routes/auth"));
-app.use("/api/users/logout", require("./routes/auth"));
-app.use("/api/users",        require("./routes/users"));
-app.use("/api/departments",  require("./routes/departments"));
-app.use("/api/employees",    require("./routes/employees"));
-app.use("/api/salaries",     require("./routes/salaries"));
-app.use("/api/patients",     require("./routes/patients"));
+app.use("/api/users", require("./routes/auth")); // login/logout
+app.use("/api/users", require("./routes/users"));
+app.use("/api/departments", require("./routes/departments"));
+app.use("/api/employees", require("./routes/employees"));
+app.use("/api/salaries", require("./routes/salaries"));
+app.use("/api/patients", require("./routes/patients"));
 app.use("/api/appointments", require("./routes/appointments"));
-
 // ─── Health check ─────────────────────────────
+
 app.get("/", (req, res) => {
   res.json({
     status: "✅ MedCore API ishlayapti",
@@ -35,7 +36,9 @@ app.get("/", (req, res) => {
 
 // ─── 404 handler ──────────────────────────────
 app.use((req, res) => {
-  res.status(404).json({ message: `Route topilmadi: ${req.method} ${req.url}` });
+  res
+    .status(404)
+    .json({ message: `Route topilmadi: ${req.method} ${req.url}` });
 });
 
 // ─── Error handler ────────────────────────────
